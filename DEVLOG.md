@@ -5,3 +5,7 @@
 - Upgraded `@types/node` to v22 for clean `npm ci` resolution in GitHub Actions CI.
 - Verified current December 2026 rates across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Together AI) in `PRICING_SOURCES.md`.
 - Implemented sequential deterministic cost engine (`src/lib/cost-engine.ts`) and verified 8/8 passing tests in `tests/cost-engine.test.ts`.
+## 2026-12-19 (Day 2)
+- Built `src/components/WorkloadForm.tsx` supporting all 6 providers, multi-line editing, example presets, and `localStorage` persistence across reloads.
+- Built `src/components/LeverChart.tsx` and `src/components/ResultsView.tsx` showing sequential lever savings, top-3 alternatives, >$1,000 Meterline callouts, and honest <$50 lean-stack messaging.
+- Verified `lint`, `typecheck`, `test`, and production `next build` pass locally.

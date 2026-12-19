@@ -6,3 +6,10 @@
 **Learned:** Vitest v5 requires `@types/node` v22+ for clean peer resolution, and computing caching/batch sequentially per routed segment prevents phantom double-counted savings.
 **Stuck on:** Hit a TypeScript/Vitest module path resolution snag from nested folders and missing `vitest.config.ts`, resolved by fixing directory paths and alias config.
 **Tomorrow:** Build the multi-line Workload Input form with `localStorage` persistence and the Results dashboard with lever breakdown chart.
+
+## Day 2 — 2026-12-19
+**Hours worked:** 3
+**Shipped today:** Built the multi-line `WorkloadForm` with `localStorage` persistence via `useSyncExternalStore`, accessible `LeverChart` bar visualization, `ResultsView` (headline spend/savings cards, per-line breakdown, top-3 model comparison table, and honest <$50 / >$1,000 Meterline callouts), and updated landing page metadata.
+**Learned:** Using `useSyncExternalStore` to subscribe to `localStorage` avoids both SSR hydration mismatches and React 19 `set-state-in-effect` lint errors.
+**Stuck on:** Hit a brief missing-module build error before saving `LeverChart.tsx` and resolved it cleanly; also started developer outreach for the 3 required user conversations.
+**Tomorrow:** Connect `/api/parse-workload` for Plain-English AI intake with Zod schema validation, inferred-field markers, manual fallback, IP rate limiting, and a hard daily spend cap.
