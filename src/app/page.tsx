@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { optimizeWorkload } from "@/lib/cost-engine";
 import { WorkloadLine } from "@/types/workload";
 import { DEFAULT_PRESET, WorkloadForm } from "@/components/WorkloadForm";
+import { PlainEnglishIntake } from "@/components/PlainEnglishIntake";
 import { ResultsView } from "@/components/ResultsView";
 
 const STORAGE_KEY = "burncheck_workload_v1";
@@ -52,6 +53,7 @@ export default function HomePage() {
   );
   const lines = useMemo(() => parseLines(rawStored), [rawStored]);
 
+  const [inferredMap, setInferredMap] = useState<Record<string, string[]>>({});
   const [showResults, setShowResults] = useState(true);
   const [leadNotice, setLeadNotice] = useState<string | null>(null);
   const resultsRef = useRef<HTMLDivElement | null>(null);
@@ -60,7 +62,9 @@ export default function HomePage() {
 
   const handleCalculate = () => {
     setShowResults(true);
-    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
   };
 
   return (
@@ -87,7 +91,6 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6">
-        {/* Hero */}
         <section className="space-y-4 text-center sm:text-left">
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
             Stop paying frontier prices for routine LLM calls.
@@ -98,26 +101,22 @@ export default function HomePage() {
           </p>
         </section>
 
-        {/* Day 3 AI Intake slot notice (manual form works standalone) */}
-        <section className="rounded-xl border border-dashed border-slate-300 bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-bold text-slate-900">
-              Describe your workload in plain English (AI Intake — connecting on Day 3)
-            </h2>
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-              Manual form works 100% with AI off
-            </span>
-          </div>
-          <p className="mt-1 text-xs text-slate-600">
-            Example: &ldquo;We run a support bot on GPT-6.3 Astra, 40k chats/mo, long system
-            prompt, plus a nightly job tagging 200k tickets.&rdquo;
-          </p>
-        </section>
+        {/* Plain-English AI Intake */}
+        <PlainEnglishIntake
+          onExtracted={(extractedLines, nextInferredMap) => {
+            saveWorkloadLines(extractedLines);
+            setInferredMap(nextInferredMap);
+            setShowResults(false);
+          }}
+        />
 
         {/* Workload Input */}
         <WorkloadForm
           lines={lines}
-          onChange={saveWorkloadLines}
+          inferredMap={inferredMap}
+          onChange={(nextLines) => {
+            saveWorkloadLines(nextLines);
+          }}
           onCalculate={handleCalculate}
         />
 
