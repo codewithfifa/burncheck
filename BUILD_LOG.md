@@ -19,3 +19,9 @@
 **Learned:** Using `useSyncExternalStore` avoids React 19 `set-state-in-effect` lint issues while keeping SSR hydration clean, and hiding results until the user reviews amber `Inferred` fields prevents silent bad assumptions.
 **Stuck on:** Had a brief missing-component error while wiring `LeverChart`, fixed cleanly; continuing outreach on LinkedIn/chat for the 3 required LLM user conversations.
 **Tomorrow:** Add automated unit tests for intake schema validation & rate limiting (`tests/intake.test.ts`), write `PROMPTS.md` and `MODEL_TIERS.md`, and set up Supabase + Resend for lead capture and shareable `/r/[id]` reports.
+## Day 3 — 2026-12-20
+**Hours worked:** 0
+**Shipped today:** Took Sunday off from coding; waited on LinkedIn outreach responses for customer interviews.
+**Learned:** Cold LinkedIn connection notes have slow turnaround over weekends, so I need warmer/real-time channels like Discord and dev groups.
+**Stuck on:** Only 1 of my outreach contacts replied with detailed workflow notes so far.
+**Tomorrow:** Push the intake unit tests, `PROMPTS.md`, and `MODEL_TIERS.md`, and build Supabase + Resend lead capture and shareable `/r/[id]` URLs.
