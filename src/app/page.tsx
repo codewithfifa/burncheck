@@ -6,6 +6,7 @@ import { WorkloadLine } from "@/types/workload";
 import { DEFAULT_PRESET, WorkloadForm } from "@/components/WorkloadForm";
 import { PlainEnglishIntake } from "@/components/PlainEnglishIntake";
 import { ResultsView } from "@/components/ResultsView";
+import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 
 const STORAGE_KEY = "burncheck_workload_v1";
 const STORAGE_EVENT = "burncheck-workload-updated";
@@ -55,8 +56,12 @@ export default function HomePage() {
 
   const [inferredMap, setInferredMap] = useState<Record<string, string[]>>({});
   const [showResults, setShowResults] = useState(true);
-  const [leadNotice, setLeadNotice] = useState<string | null>(null);
+  const [leadIntent, setLeadIntent] = useState<
+    "save_report" | "meterline_call" | "price_alert"
+  >("save_report");
+
   const resultsRef = useRef<HTMLDivElement | null>(null);
+  const saveRef = useRef<HTMLDivElement | null>(null);
 
   const summary = useMemo(() => optimizeWorkload(lines), [lines]);
 
@@ -120,25 +125,26 @@ export default function HomePage() {
           onCalculate={handleCalculate}
         />
 
-        {/* Results */}
+        {/* Results & Post-Results Lead Capture */}
         {showResults && (
-          <div ref={resultsRef} className="space-y-6 pt-2">
+          <div ref={resultsRef} className="space-y-8 pt-2">
             <ResultsView
               summary={summary}
               onFocusSaveLead={(intent) => {
-                setLeadNotice(
-                  intent === "price_alert"
-                    ? "Price-drop alert signup & email delivery will connect in Day 4."
-                    : "Lead capture, Resend email, and shareable /r/[id] report URL will connect in Day 4."
-                );
+                setLeadIntent(intent);
+                setTimeout(() => {
+                  saveRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 50);
               }}
             />
 
-            {leadNotice && (
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-                {leadNotice}
-              </div>
-            )}
+            <div ref={saveRef}>
+              <LeadCaptureForm
+                lines={lines}
+                monthlySavings={summary.totalListMonthlySavings}
+                intent={leadIntent}
+              />
+            </div>
           </div>
         )}
 
